@@ -10,7 +10,6 @@ async function loadThree() {
   const candidates = [
     process.env.THREE_PATH,
     path.resolve(scriptDir, '../../../node_modules/three'),
-    '/home/antigravity/LEMON/TEST/Threejs/node_modules/three',
   ].filter(Boolean);
 
   for (const base of candidates) {

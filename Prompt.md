@@ -1,6 +1,6 @@
 # 🎨 Prompt.md — ชุดพร้อมต์แปลงรูปต้นฉบับให้เป็นภาพ Reference สำหรับสร้างโมเดล 3D
 
-เอกสารนี้รวม **พร้อมต์จบ (Image-to-Image Prompts)** สำหรับเปลี่ยนภาพถ่าย ภาพสเก็ตช์ หรือภาพจากเว็บที่ฉากหลังรก มุมเอียง หรือโดนบัง ให้กลายเป็น **ภาพ Reference มาตรฐานพร้อมปั้น/เจนโมเดล 3D (`.glb`)** สำหรับโปรเจกต์ **LEMON / Babylon.js**
+เอกสารนี้รวม **พร้อมต์จบ (Image-to-Image Prompts)** สำหรับเปลี่ยนภาพถ่าย ภาพสเก็ตช์ หรือภาพจากเว็บที่ฉากหลังรก มุมเอียง หรือโดนบัง ให้กลายเป็น **ภาพ Reference มาตรฐานพร้อมปั้น/เจนโมเดล 3D (`.glb`)** สำหรับคลังโมเดล 3D (**`Chayyyy05-cmd/models`**)
 
 > **สไตล์ค่าเริ่มต้น (Default):** `Stylized Low-Poly Cozy Mobile Game Art` — รูปทรงชัด สีสะอาด แยกชิ้นส่วนวัสดุง่าย และเบาเหมาะกับเกมมือถือ *(สามารถสลับสไตล์ได้ในหมวดที่ 4)*
 
@@ -103,7 +103,7 @@ Convert the main object from the attached image into a clean 2x2 orthographic 4-
 
 หากต้องการเปลี่ยนสไตล์จากค่าเริ่มต้น ให้ก๊อปปี้ 1 ก้อนด้านล่างไปแทนที่บรรทัด `Art style:` ในพร้อมต์ข้างบนครับ:
 
-- **ค่าเริ่มต้น — Stylized Low-Poly (แนะนำสำหรับเกมมือถือ LEMON / Babylon.js):**
+- **ค่าเริ่มต้น — Stylized Low-Poly (แนะนำสำหรับงาน 3D มือถือและเว็บ):**
 ```text
 stylized low-poly cozy mobile game 3D asset, clean geometric silhouettes, subtle chunky proportions, simplified PBR-friendly surfaces, crisp color blocking without micro-noise
 ```
@@ -147,4 +147,4 @@ Keep the exact same subject design and colors, but fix only these issues:
 | **3. ความสะอาด** | ไม่มีมือคน ไม่มีสิ่งของอื่นซ้อนทับ ไม่มีข้อความ/ลายน้ำ |
 | **4. พื้นหลัง** | สีขาวล้วน (`#FFFFFF`) หรือสีเรียบสว่าง ไม่มีฉากรก |
 | **5. แสงเงา** | สว่างทั่วถึง ไม่มืดจมเงา ไม่สะท้อนจ้าจนเพี้ยนสี |
-| **6. สไตล์** | ตรงกับสไตล์ของเกมใน `LEMON` (เช่น Stylized Low-Poly) |
+| **6. สไตล์** | ตรงกับสไตล์ที่ต้องการ (เช่น Stylized Low-Poly) |

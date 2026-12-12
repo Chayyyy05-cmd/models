@@ -1,6 +1,6 @@
-# 📘 Manual.md — คู่มือการสร้างและนำเข้าโมเดล 3D (`.glb`) สำหรับโปรเจกต์ LEMON (Babylon.js มือถือ)
+# 📘 Manual.md — คู่มือการสร้างและจัดเก็บโมเดล 3D (`.glb`) ในคลัง Chayyyy05-cmd/models
 
-คู่มือนี้ออกแบบมาให้เป็น **Standard Operating Procedure (SOP)** แบบครบจบตั้งแต่เริ่มคิดไอเดีย → เตรียมภาพ Ref → สร้างไฟล์ `.glb` → ลดขนาด → ตรวจสอบ → เก็บในคลังกลาง **`Chayyyy05-cmd/models`** → และดึงไปใช้งานในเกม [`Chayyyy05-cmd/LEMON`](https://github.com/Chayyyy05-cmd/LEMON)
+คู่มือนี้ออกแบบมาให้เป็น **Standard Operating Procedure (SOP)** แบบครบจบตั้งแต่เริ่มคิดไอเดีย → เตรียมภาพ Ref → สร้างไฟล์ `.glb` → ลดขนาด → ตรวจสอบ → เก็บในคลังกลาง **`Chayyyy05-cmd/models`** → และพรีวิวบนหน้า 3D Model Gallery
 
 > ดูชุดพร้อมต์สำหรับแปลงรูปให้เป็นภาพ Reference ได้ใน [`Prompt.md`](./Prompt.md)
 
@@ -9,8 +9,8 @@
 ## 1. ภาพรวมสายการผลิตโมเดล 1 ชิ้น (End-to-End Pipeline)
 
 ```text
-[1. เขียนบรีฟ] ─▶ [2. ทำภาพ Ref] ─▶ [3. สร้าง .glb] ─▶ [4. ลดขนาด & QA] ─▶ [5. เก็บใน models & ซิงก์เข้า LEMON]
-  (Section 4)      (Prompt.md)      (AI/ปั้นมือ/โค้ด)   (gltf.report+Sandbox)   (catalog.json -> models.json)
+[1. เขียนบรีฟ] ─▶ [2. ทำภาพ Ref] ─▶ [3. สร้าง .glb] ─▶ [4. ลดขนาด & QA] ─▶ [5. เก็บใน models & อัปเดต Gallery]
+  (Section 4)      (Prompt.md)      (AI/ปั้นมือ/โค้ด)   (gltf.report+Sandbox)   (catalog.json -> GitHub Pages)
 ```
 
 ---
@@ -36,9 +36,9 @@
 
 ---
 
-## 3. ตารางสเปกมาตรฐานสำหรับเกมมือถือ Babylon.js (LEMON Mobile Spec)
+## 3. ตารางสเปกมาตรฐานสำหรับโมเดล 3D มือถือ (Mobile-Ready 3D Spec)
 
-อ้างอิงตามสเปกจริงของเกม **Sunrise Cafe Simulator 3D** ใน [`LEMON/TEST/Babylonjs`](https://github.com/Chayyyy05-cmd/LEMON/tree/main/TEST/Babylonjs):
+สเปกแนะนำเพื่อให้โมเดลโหลดไว ลื่นไหลบนเบราว์เซอร์มือถือและเว็บ 3D (WebGL / Babylon.js):
 
 | ประเภทโมเดล | จำนวน Triangles แนะนำ | ขนาด Texture สูงสุด | ขนาดไฟล์ `.glb` เป้าหมาย | จุดหมุน (Origin / Pivot) |
 |---|---|---|---|---|
@@ -48,10 +48,10 @@
 | **รวมทั้งฉากที่มองเห็นพร้อมกัน** | **ไม่เกิน `80,000 – 120,000 tris`** | WebP / Compressed | โหลดรวม `< 5–10 MB` | ใช้ **Mesh Instancing** สำหรับของซ้ำ |
 
 ### กฎสเกล & แกนพิกัด (ห้ามลืมก่อน Export!)
-- **ขนาดเทียบจริงในเกม `LEMON`:**
+- **ขนาดอ้างอิงมาตรฐาน (1 unit = 1 เมตร):**
   - ความสูงห้อง = `3.6 m`, ความสูงสายตาผู้เล่น = `1.62 m`
   - ความสูงเคาน์เตอร์หน้า = `0.98 m`, หลังเคาน์เตอร์ = `0.95 m`
-  - แก้วกาแฟสูง ~`0.12 m`, กล่องวัตถุดิบ `0.42 × 0.30 × 0.36 m`, ลูกค้าสูง ~`1.68 m`
+  - แก้วกาแฟสูง ~`0.12 m`, กล่องวัตถุดิบ `0.42 × 0.30 × 0.36 m`, ตัวละครสูง ~`1.68 m`
 - **Scale = `(1, 1, 1)`** (Apply Transform ทุกครั้งก่อน Export เพื่อไม่ให้ขนาดเพี้ยนใน Babylon)
 - **ทิศด้านหน้า:** หันด้านหน้าของทุกโมเดลไปทางแกนเดียวกัน (ใน glTF มาตรฐานคือ `+Z` หน้า, `+Y` บน)
 
@@ -116,15 +116,15 @@
 
 ---
 
-### สาย C — สั่งสร้างผ่านแชทนี้ *(Procedural `.glb` สำหรับพร็อป/เฟอร์นิเจอร์)*
-เหมาะกับเฟอร์นิเจอร์ เคาน์เตอร์ เครื่องจักร อาหาร Low-Poly ที่อยากคุมขนาด/Sub-mesh ตรงตามโค้ดเกมทันที:
+### สาย C — สั่งสร้างผ่านแชทนี้ *(Procedural `.glb` สำหรับพร็อป/เฟอร์นิเจอร์/ตัวละคร Low-Poly)*
+เหมาะกับเฟอร์นิเจอร์ เคาน์เตอร์ เครื่องจักร อาหาร หรือตัวละคร Low-Poly ที่อยากคุมขนาดและ Sub-mesh ให้เป๊ะ:
 1. กรอก **แบบฟอร์มบรีฟ (ข้อ 4)** พร้อมแนบภาพ Ref (ถ้ามี)
-2. ระบุว่าจะให้เอาไปวางแทนชิ้นส่วนไหนใน [`LEMON/TEST/Babylonjs`](https://github.com/Chayyyy05-cmd/LEMON/tree/main/TEST/Babylonjs)
-3. ระบบสามารถสร้างไฟล์ `.glb` เก็บใน repo `models` + อัปเดต `catalog.json` + เชื่อม `models.json` ในเกมให้ทันที
+2. ระบุหมวดหมู่ (`machines` / `props` / `furniture` / `characters`) และชิ้นส่วน Sub-mesh ที่ต้องการแยก
+3. ระบบจะสร้างไฟล์ `.glb` เก็บใน repo `models` พร้อมภาพ Ref + `brief.md` + อัปเดต `catalog.json` และ `README.md` ให้ทันที
 
 ---
 
-## 6. การตรวจสอบไฟล์ก่อนนำลงเกม (Pre-Flight QA)
+## 6. การตรวจสอบไฟล์ก่อนนำลงคลัง (Pre-Flight QA)
 
 เปิดเว็บฟรี **[Babylon.js Sandbox](https://sandbox.babylonjs.com/)** (หรือดูในหน้า **3D Model Gallery** ของ repo นี้ที่ `https://chayyyy05-cmd.github.io/models/`) แล้วตรวจ 6 ข้อนี้ทุกครั้ง:
 
@@ -134,12 +134,12 @@
 | 2 | **หน้า Mesh ไม่กลับด้าน** | หมุนดูครบ 360° ต้องไม่มีด้านไหนโปร่งใสหายไป (Flipped Normals) |
 | 3 | **แสง PBR & โลหะ** | โลหะ/แก้วต้องสะท้อนแสงสวย ไม่ดำทึบ (ไฟล์ glTF ต้องมี IBL Environment Light) |
 | 4 | **งบ Triangles & Draw Calls** | เปิด `Inspector → Statistics` เช็ก `Active Faces` และ `Draw Calls` ให้อยู่ในเกณฑ์ข้อ 3 |
-| 5 | **ชื่อ Sub-mesh & Animation** | เปิด `Scene Explorer` เช็กชื่อชิ้นส่วน/ชื่อ Animation Group ว่าตรงกับที่โค้ดเรียกใช้ |
+| 5 | **ชื่อ Sub-mesh & Animation** | เปิด `Scene Explorer` เช็กชื่อชิ้นส่วน/ชื่อ Animation Group ว่าตรงตามบรีฟ |
 | 6 | **ขนาดไฟล์** | เช็กขนาดไฟล์ `.glb` บนดิสก์ไม่ควรเกิน `1–2 MB` ต่อชิ้น (สำหรับเกมมือถือ) |
 
 ---
 
-## 7. โครงสร้างคลังโมเดล (`Chayyyy05-cmd/models`) & การดึงไปใช้ใน `LEMON`
+## 7. โครงสร้างคลังโมเดล (`Chayyyy05-cmd/models`)
 
 ### โครงสร้างโฟลเดอร์ใน repo `models`
 - ใช้ตัวพิมพ์เล็กทั้งหมด คั่นด้วย `_` (`lowercase_snake_case`) ห้ามเว้นวรรค ห้ามภาษาไทย:
@@ -161,35 +161,16 @@ models/
     └── characters/
 ```
 
-### วิธีดึงและคัดลอกโมเดลจาก `models` มาเก็บไว้ในเกม `LEMON` (`models.json` Sync)
-ในโปรเจกต์เกม (`LEMON/TEST/Babylonjs/`) จะมีไฟล์ **`models.json`** เป็นตัวบอกว่าเกมนี้ต้องการดึงโมเดลไหนจาก repo `models` มาคัดลอกเก็บไว้ในโฟลเดอร์ของตัวเองบ้าง:
-```json
-{
-  "repository": "Chayyyy05-cmd/models",
-  "ref": "main",
-  "assets": [
-    {
-      "id": "espresso_machine_pro",
-      "source": "assets/machines/espresso_machine_pro/espresso_machine_pro.glb",
-      "target": "assets/models/machines/espresso_machine_pro.glb"
-    }
-  ]
-}
-```
-1. เมื่อรัน `npm run sync-models`, `npm run build` หรือรัน GitHub Actions (`Sync 3D Models into LEMON`) สคริปต์ `sync-models.mjs` จะดึงไฟล์ `.glb` จาก `Chayyyy05-cmd/models@main` มา**คัดลอกเก็บไว้ใน `LEMON/TEST/Babylonjs/assets/models/` ของ Repo เกมโดยตรง** (และ `build.mjs` จะคัดลอกต่อไปยัง `dist/assets/` เพื่อ Build เกมให้อัตโนมัติ)
-2. ในโค้ด Babylon.js 9:
-   - ติดตั้ง `@babylonjs/loaders` และ import `@babylonjs/loaders/glTF` ใน [`main.js`](https://github.com/Chayyyy05-cmd/LEMON/blob/main/TEST/Babylonjs/src/main.js)
-   - ใช้ `ImportMeshAsync` (ของชิ้นเดียว) หรือ `LoadAssetContainerAsync` + `instantiateModelsToScene()` (ของซ้ำหลายชิ้น)
-   - เรียก `tagInteractable(rootNode, '<id>')` เพื่อใช้ Raycast + `HighlightLayer` ขอบเรืองแสง
-   - ใช้กล่องล่องหน (`isVisible = false, checkCollisions = true`) แทนการเช็กชน Polygon ละเอียด และเปิด Environment Light (`RawCubeTexture` / IBL) ให้วัสดุ PBR สว่างสวย
+### สารบัญกลาง `catalog.json` & หน้า 3D Model Gallery
+- โมเดลทุกชิ้นในคลังจะถูกบันทึกข้อมูลและสถิติ (`triangles`, `meshes`, `sizeKB`, `dimensionsMeters`, `subMeshes`, ไฟล์ Ref) ลงใน [`catalog.json`](./catalog.json)
+- หน้า **3D Model Gallery** (`viewer/`) อ่านรายการจาก [`catalog.json`](./catalog.json) โดยตรง และเมื่อรวมโค้ดเข้า branch `main` แล้ว GitHub Actions จะ Build และอัปเดตหน้าเว็บออนไลน์ที่ https://chayyyy05-cmd.github.io/models/ ให้อัตโนมัติ
 
 ---
 
 ## 🚀 เช็กลิสต์สรุปก่อน Push โมเดลใหม่ขึ้น `models`
 
 - [ ] ไฟล์เป็น `.glb` ชื่อภาษาอังกฤษตัวพิมพ์เล็ก (`snake_case`) ใน `assets/<category>/<model_id>/`
-- [ ] ทดสอบผ่าน **Babylon.js Sandbox** แล้ว (ไม่กลับด้าน, Origin อยู่ที่ฐาน, สเกล 1 unit = 1 m)
-- [ ] ย่อขนาดด้วย **gltf.report** แล้ว (`< 1 MB` สำหรับของทั่วไป, Texture `<= 1024px`)
+- [ ] ทดสอบผ่าน **Babylon.js Sandbox** หรือหน้า **3D Model Gallery** แล้ว (ไม่กลับด้าน, Origin อยู่ที่ฐาน, สเกล 1 unit = 1 m)
+- [ ] ย่อขนาดแล้ว (`< 1 MB` สำหรับของทั่วไป, Texture `<= 1024px`)
 - [ ] เพิ่มรายการใน [`catalog.json`](./catalog.json) เพื่อให้ขึ้นบนหน้า **3D Model Gallery** อัตโนมัติ
-- [ ] หากจะใช้ใน `LEMON` ให้เพิ่ม entry ใน `LEMON/TEST/Babylonjs/models.json` แล้วสั่ง Build / Deploy ได้เลย
-
+- [ ] อัปเดตตารางรายการโมเดลใน [`README.md`](./README.md) และตรวจพรีวิวบนหน้า **3D Model Gallery**
