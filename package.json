@@ -1,0 +1,16 @@
+{
+  "name": "chayyyy-3d-models-gallery",
+  "version": "1.0.0",
+  "description": "Central 3D Model Repository & Interactive Babylon.js Gallery",
+  "type": "module",
+  "scripts": {
+    "build": "node viewer/build_gallery.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.39.0",
+    "@babylonjs/loaders": "^9.39.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

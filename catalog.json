@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "repository": "Chayyyy05-cmd/models",
+  "defaultRef": "main",
+  "galleryUrl": "https://chayyyy05-cmd.github.io/models/",
+  "categories": [
+    { "id": "machines", "label": "Machines", "labelTh": "เครื่องมือ & เครื่องจักร" },
+    { "id": "props", "label": "Props", "labelTh": "ของตกแต่ง & วัตถุดิบ" },
+    { "id": "furniture", "label": "Furniture", "labelTh": "เฟอร์นิเจอร์" },
+    { "id": "characters", "label": "Characters", "labelTh": "ตัวละคร" }
+  ],
+  "models": [
+    {
+      "id": "espresso_machine_pro",
+      "name": "Pro Dual-Group Espresso Machine",
+      "nameTh": "เครื่องชงเอสเพรสโซ 2 หัวชง",
+      "category": "machines",
+      "description": "เครื่องชงกาแฟเอสเพรสโซสไตล์ Cozy Stylized Low-Poly พร้อมตัวถัง Charcoal, ด้านข้างไม้ Walnut, ก้านชงคู่ Brass/Chrome, เกจวัดแรงดัน, โถเมล็ดกาแฟ และไฟสถานะ led_status",
+      "glbPath": "assets/machines/espresso_machine_pro/espresso_machine_pro.glb",
+      "recommendedTarget": "assets/models/machines/espresso_machine_pro.glb",
+      "thumbnailPath": "assets/machines/espresso_machine_pro/ref_3q.png",
+      "turnaroundPath": "assets/machines/espresso_machine_pro/ref_turnaround.png",
+      "briefPath": "assets/machines/espresso_machine_pro/brief.md",
+      "scriptPath": "assets/machines/espresso_machine_pro/generate_glb.mjs",
+      "stats": {
+        "triangles": 3884,
+        "meshes": 92,
+        "sizeKB": 213.0,
+        "dimensionsMeters": { "w": 0.74, "h": 0.69, "d": 0.58 },
+        "origin": "bottom-center (0, 0, 0)",
+        "facing": "+Z"
+      },
+      "features": {
+        "hasLedStatus": true,
+        "subMeshes": ["led_status", "portafilter_left", "portafilter_right", "bean_hopper_glass"]
+      },
+      "tags": ["cafe", "simulator", "interactable", "pbr", "low-poly"]
+    }
+  ]
+}
