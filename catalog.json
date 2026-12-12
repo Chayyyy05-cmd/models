@@ -35,6 +35,58 @@
         "subMeshes": ["led_status", "portafilter_left", "portafilter_right", "bean_hopper_glass"]
       },
       "tags": ["cafe", "simulator", "interactable", "pbr", "low-poly"]
+    },
+    {
+      "id": "pocky_rose_box",
+      "name": "Pocky Rose Flavour Box",
+      "nameTh": "กล่องป๊อกกี้ รสกุหลาบ (Limited Edition)",
+      "category": "props",
+      "description": "กล่องขนมป๊อกกี้รสกุหลาบสไตล์ Photo-Textured Low-Poly ถอดลายหน้ากล่องจริงจากภาพถ่าย โทนสีชมพูพาสเทล-ลาเวนเดอร์ พร้อมขอบลบมุมโค้งมน ฝาพับด้านบนแยกชิ้น และลายด้านข้าง/ด้านหลังครบ 6 ด้าน",
+      "glbPath": "assets/props/pocky_rose_box/pocky_rose_box.glb",
+      "recommendedTarget": "assets/models/props/pocky_rose_box.glb",
+      "thumbnailPath": "assets/props/pocky_rose_box/ref_3q.png",
+      "turnaroundPath": "assets/props/pocky_rose_box/ref_turnaround.png",
+      "briefPath": "assets/props/pocky_rose_box/brief.md",
+      "scriptPath": "assets/props/pocky_rose_box/generate_glb.mjs",
+      "stats": {
+        "triangles": 104,
+        "meshes": 2,
+        "sizeKB": 144.8,
+        "dimensionsMeters": { "w": 0.09, "h": 0.162, "d": 0.026 },
+        "origin": "bottom-center (0, 0, 0)",
+        "facing": "+Z"
+      },
+      "features": {
+        "hasLedStatus": false,
+        "subMeshes": ["box_body", "top_flap"]
+      },
+      "tags": ["snack", "prop", "retail", "pbr", "low-poly", "photo-textured"]
+    },
+    {
+      "id": "pocky_festive_box",
+      "name": "Pocky Festive Delight Box",
+      "nameTh": "กล่องป๊อกกี้ เฟสทีฟ ดีไลท์ (Limited Edition)",
+      "category": "props",
+      "description": "กล่องขนมป๊อกกี้ Festive Delight สไตล์ Photo-Textured Low-Poly ถอดลายหน้ากล่องจริงจากภาพถ่าย โทนม่วงอินดิโก-เบอร์รีและตัวอักษรทอง พร้อมขอบลบมุมโค้งมน ฝาพับด้านบนแยกชิ้น และลายด้านข้าง/ด้านหลังครบ 6 ด้าน",
+      "glbPath": "assets/props/pocky_festive_box/pocky_festive_box.glb",
+      "recommendedTarget": "assets/models/props/pocky_festive_box.glb",
+      "thumbnailPath": "assets/props/pocky_festive_box/ref_3q.png",
+      "turnaroundPath": "assets/props/pocky_festive_box/ref_turnaround.png",
+      "briefPath": "assets/props/pocky_festive_box/brief.md",
+      "scriptPath": "assets/props/pocky_festive_box/generate_glb.mjs",
+      "stats": {
+        "triangles": 104,
+        "meshes": 2,
+        "sizeKB": 155.4,
+        "dimensionsMeters": { "w": 0.09, "h": 0.162, "d": 0.026 },
+        "origin": "bottom-center (0, 0, 0)",
+        "facing": "+Z"
+      },
+      "features": {
+        "hasLedStatus": false,
+        "subMeshes": ["box_body", "top_flap"]
+      },
+      "tags": ["snack", "prop", "retail", "pbr", "low-poly", "photo-textured"]
     }
   ]
 }
