@@ -87,6 +87,46 @@
         "subMeshes": ["box_body", "top_flap"]
       },
       "tags": ["snack", "prop", "retail", "pbr", "low-poly", "photo-textured"]
+    },
+    {
+      "id": "tuxedo_cat",
+      "name": "Cozy Tuxedo Cat (Standing)",
+      "nameTh": "น้องแมวขาวดำทักซิโด้ (ท่ายืน 4 ขา)",
+      "category": "characters",
+      "description": "โมเดลตัวละครแมวขาวดำสไตล์ Cozy Stylized Low-Poly ท่ายืน 4 ขาสมดุลพร้อมทำแอนิเมชัน ถอดลวดลายตรงตามภาพต้นฉบับ (หน้ากากดำ สามเหลี่ยมขาวกลางหน้าผาก ตาเหลืองเขียว จุดดำข้างจมูก จุดดำที่ส้นขาหลัง และหางม้วนปลาย) แยก Node ข้อต่อหัว หาง และขาทั้ง 4 ข้างครบ",
+      "glbPath": "assets/characters/tuxedo_cat/tuxedo_cat.glb",
+      "recommendedTarget": "assets/models/characters/tuxedo_cat.glb",
+      "thumbnailPath": "assets/characters/tuxedo_cat/ref_3q.png",
+      "turnaroundPath": "assets/characters/tuxedo_cat/ref_turnaround.png",
+      "briefPath": "assets/characters/tuxedo_cat/brief.md",
+      "scriptPath": "assets/characters/tuxedo_cat/generate_glb.mjs",
+      "stats": {
+        "triangles": 6144,
+        "meshes": 13,
+        "sizeKB": 205.6,
+        "dimensionsMeters": { "w": 0.141, "h": 0.376, "d": 0.514 },
+        "origin": "bottom-center (0, 0, 0)",
+        "facing": "+Z"
+      },
+      "features": {
+        "hasLedStatus": false,
+        "subMeshes": [
+          "body",
+          "head",
+          "ear_left",
+          "ear_right",
+          "eye_left",
+          "eye_right",
+          "nose",
+          "whiskers",
+          "tail",
+          "leg_front_left",
+          "leg_front_right",
+          "leg_back_left",
+          "leg_back_right"
+        ]
+      },
+      "tags": ["cat", "character", "pet", "cafe", "rig-ready", "low-poly"]
     }
   ]
 }
