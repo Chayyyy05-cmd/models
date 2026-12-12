@@ -37,6 +37,7 @@ models/
 | `espresso_machine_pro` | Pro Dual-Group Espresso Machine | `machines` | 3,884 tris / 92 meshes | 213.0 KB | 0.74 × 0.69 × 0.58 m | [`.glb`](./assets/machines/espresso_machine_pro/espresso_machine_pro.glb) · [`brief`](./assets/machines/espresso_machine_pro/brief.md) |
 | `pocky_rose_box` | Pocky Rose Flavour Box | `props` | 104 tris / 2 meshes | 144.8 KB | 0.090 × 0.162 × 0.026 m | [`.glb`](./assets/props/pocky_rose_box/pocky_rose_box.glb) · [`brief`](./assets/props/pocky_rose_box/brief.md) |
 | `pocky_festive_box` | Pocky Festive Delight Box | `props` | 104 tris / 2 meshes | 155.4 KB | 0.090 × 0.162 × 0.026 m | [`.glb`](./assets/props/pocky_festive_box/pocky_festive_box.glb) · [`brief`](./assets/props/pocky_festive_box/brief.md) |
+| `tuxedo_cat` | Cozy Tuxedo Cat (Standing) | `characters` | 6,144 tris / 13 meshes | 205.6 KB | 0.141 × 0.376 × 0.514 m | [`.glb`](./assets/characters/tuxedo_cat/tuxedo_cat.glb) · [`brief`](./assets/characters/tuxedo_cat/brief.md) |
 
 ## วิธีดึงโมเดลมาเก็บและใช้ในโปรเจกต์เกม (Sync & Copy via `models.json`)
 โปรเจกต์เกม (เช่น [`LEMON/TEST/Babylonjs`](https://github.com/Chayyyy05-cmd/LEMON/tree/main/TEST/Babylonjs)) เพียงประกาศไฟล์ `models.json` แล้วรัน `npm run sync-models`, `npm run build` หรือกดรัน GitHub Actions (`Sync 3D Models into LEMON`) ระบบจะดึง `.glb` จาก `Chayyyy05-cmd/models@main` มา**คัดลอกเก็บไว้ในโฟลเดอร์ `assets/models/` ของ Repo เกมโดยตรง** (มีสำเนาติด Repo ตัวเองและอัปเดตตามคลังกลางได้ตลอด):
