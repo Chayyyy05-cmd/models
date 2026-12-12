@@ -161,8 +161,8 @@ models/
     └── characters/
 ```
 
-### วิธีดึงโมเดลจาก `models` ไปใช้ในเกม `LEMON` (Build-time Sync)
-ในโปรเจกต์เกม (`LEMON/TEST/Babylonjs/`) จะมีไฟล์ **`models.json`** เป็นตัวบอกว่าเกมนี้ต้องการโมเดลไหนจาก repo `models` บ้าง:
+### วิธีดึงและคัดลอกโมเดลจาก `models` มาเก็บไว้ในเกม `LEMON` (`models.json` Sync)
+ในโปรเจกต์เกม (`LEMON/TEST/Babylonjs/`) จะมีไฟล์ **`models.json`** เป็นตัวบอกว่าเกมนี้ต้องการดึงโมเดลไหนจาก repo `models` มาคัดลอกเก็บไว้ในโฟลเดอร์ของตัวเองบ้าง:
 ```json
 {
   "repository": "Chayyyy05-cmd/models",
@@ -176,7 +176,7 @@ models/
   ]
 }
 ```
-1. ตอนรัน `npm run build` ใน `LEMON/TEST/Babylonjs` (หรือตอน GitHub Actions Deploy) สคริปต์ `sync-models.mjs` จะดึงไฟล์ `.glb` จาก `Chayyyy05-cmd/models@main` ตามรายการใน `models.json` มาใส่ใน `dist/` ให้อัตโนมัติ
+1. เมื่อรัน `npm run sync-models`, `npm run build` หรือรัน GitHub Actions (`Sync 3D Models into LEMON`) สคริปต์ `sync-models.mjs` จะดึงไฟล์ `.glb` จาก `Chayyyy05-cmd/models@main` มา**คัดลอกเก็บไว้ใน `LEMON/TEST/Babylonjs/assets/models/` ของ Repo เกมโดยตรง** (และ `build.mjs` จะคัดลอกต่อไปยัง `dist/assets/` เพื่อ Build เกมให้อัตโนมัติ)
 2. ในโค้ด Babylon.js 9:
    - ติดตั้ง `@babylonjs/loaders` และ import `@babylonjs/loaders/glTF` ใน [`main.js`](https://github.com/Chayyyy05-cmd/LEMON/blob/main/TEST/Babylonjs/src/main.js)
    - ใช้ `ImportMeshAsync` (ของชิ้นเดียว) หรือ `LoadAssetContainerAsync` + `instantiateModelsToScene()` (ของซ้ำหลายชิ้น)

@@ -36,8 +36,8 @@ models/
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `espresso_machine_pro` | Pro Dual-Group Espresso Machine | `machines` | 3,884 tris / 92 meshes | 213.0 KB | 0.74 × 0.69 × 0.58 m | [`.glb`](./assets/machines/espresso_machine_pro/espresso_machine_pro.glb) · [`brief`](./assets/machines/espresso_machine_pro/brief.md) |
 
-## วิธีดึงโมเดลไปใช้ในโปรเจกต์เกม (Build-time Sync via `models.json`)
-โปรเจกต์เกม (เช่น [`LEMON/TEST/Babylonjs`](https://github.com/Chayyyy05-cmd/LEMON/tree/main/TEST/Babylonjs)) ไม่ต้องก็อปปี้ไฟล์ `.glb` มาเก็บซ้ำใน Git ของตัวเอง เพียงประกาศไฟล์ `models.json` แล้วปล่อยให้สคริปต์ซิงก์ดึงตอน Build / GitHub Actions:
+## วิธีดึงโมเดลมาเก็บและใช้ในโปรเจกต์เกม (Sync & Copy via `models.json`)
+โปรเจกต์เกม (เช่น [`LEMON/TEST/Babylonjs`](https://github.com/Chayyyy05-cmd/LEMON/tree/main/TEST/Babylonjs)) เพียงประกาศไฟล์ `models.json` แล้วรัน `npm run sync-models`, `npm run build` หรือกดรัน GitHub Actions (`Sync 3D Models into LEMON`) ระบบจะดึง `.glb` จาก `Chayyyy05-cmd/models@main` มา**คัดลอกเก็บไว้ในโฟลเดอร์ `assets/models/` ของ Repo เกมโดยตรง** (มีสำเนาติด Repo ตัวเองและอัปเดตตามคลังกลางได้ตลอด):
 
 ```json
 {
